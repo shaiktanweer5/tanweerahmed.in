@@ -1,111 +1,79 @@
-# 🌐 Tanweer Ahmed | Cloud Architect Portfolio
 
-Welcome to my personal portfolio website.
+# Tanweer Ahmed — Professional Portfolio
 
-🔗 **Live Website:** https://tanweerahmed.in
+Personal website of Tanweer Ahmed (Shaik Tanweer Ahmed),
+a Cloud Security and Architecture professional.
 
----
+**Website:** https://tanweerahmed.in/
 
-## 👋 About
+## Professional Focus
 
-This portfolio showcases my experience as a Cloud Architect specializing in:
+- Cloud Security and CNAPP
+- AWS, Microsoft Azure and Google Cloud
+- Cloud Security Posture Management
+- Wiz and Prisma Cloud
+- Identity and Access Management
+- Infrastructure as Code
+- Terraform and Python automation
+- DevSecOps and Security Governance
 
-- ☁️ Amazon Web Services (AWS)
-- ☁️ Google Cloud Platform (GCP)
-- ☁️ Microsoft Azure
-- 🛡 Cloud Security
-- ⚙ Terraform
-- 🚀 DevSecOps
-- 🏗 Enterprise Cloud Architecture
+## Featured Case Studies
 
----
+- Enterprise Cloud Security with Wiz CNAPP
+- AWS to Azure Enterprise Application Migration
+- AWS Secure Landing Zone Architecture
+- Cloud Security Governance with Prisma Cloud and CIS
 
-## ✨ Features
+Case studies use illustrative and generalized architectures
+without exposing confidential enterprise information.
 
-- Modern responsive UI
-- Aurora animated background
-- Professional timeline
-- Interactive skill progress bars
-- Cloud certifications
-- Project showcase
-- Mobile friendly
-- SEO optimized
-- Open Graph support
-- Custom favicon
-
----
-
-## 🛠 Technologies Used
+## Technology Stack
 
 - HTML5
 - CSS3
-- JavaScript
-- Bootstrap Icons
+- Vanilla JavaScript
+- Google Fonts
 - GitHub Pages
 
----
+## Project Structure
 
-## 📂 Project Structure
+    tanweerahmed.in/
+    ├── index.html
+    ├── style.css
+    ├── script.js
+    ├── resume.pdf
+    ├── CNAME
+    ├── robots.txt
+    ├── sitemap.xml
+    ├── README.md
+    ├── images/
+    └── projects/
+        ├── wiz-cnapp/
+        │   └── index.html
+        ├── aws-to-azure-migration/
+        │   └── index.html
+        ├── aws-landing-zone/
+        │   └── index.html
+        └── prisma-cloud/
+            └── index.html
 
-```
-tanweerahmed.in/
-│
-├── index.html
-├── style.css
-├── script.js
-├── images/
-├── resume.pdf
-└── favicon.png
-```
+## Deployment
 
----
+The website is hosted using GitHub Pages.
 
-## 🚀 Deployment
+Changes pushed to the main branch are published through
+the configured GitHub Pages deployment workflow.
 
-This website is hosted using **GitHub Pages**.
+## Connect
 
-Any changes pushed to the `main` branch are automatically published.
+- LinkedIn: https://www.linkedin.com/in/shaik-tanweer-ahmed/
+- GitHub: https://github.com/shaiktanweer5
+- Blog: https://cloudwithtanweer.hashnode.dev/
+- Email: shaiktanweer5@gmail.com
 
----
+## Design
 
-## 🌐 Live Demo
+Premium dark visual design with responsive layouts,
+subtle animations and reusable styling across all pages.
 
-👉 https://tanweerahmed.in
-
----
-
-## 📸 Preview
-
-(Add a homepage screenshot here)
-
-Example:
-
-![Portfolio Homepage](images/homepage-preview.png)
-
----
-
-## 📜 Certifications
-
-- AWS Certified Solutions Architect – Associate
-- Google Cloud Associate Cloud Engineer
-- Microsoft Cybersecurity Architect Expert
-- Microsoft Azure Security Engineer Associate
-- Microsoft Azure Data Engineer Associate
-
----
-
-## 📫 Contact
-
-**Tanweer Ahmed**
-
-🌐 Website: https://tanweerahmed.in
-
-💼 LinkedIn:
-https://www.linkedin.com/in/shaik-tanweer-ahmed/
-
-📧 Email:
-shaiktanweer5@gmail.com
-
----
-
-⭐ If you like this portfolio, consider giving this repository a star.
+© 2026 Tanweer Ahmed.

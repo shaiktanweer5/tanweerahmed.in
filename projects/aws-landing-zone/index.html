@@ -1,583 +1,324 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AWS Secure Landing Zone Case Study | Tanweer Ahmed</title>
+    <title>AWS Secure Landing Zone Architecture | Tanweer Ahmed</title>
 
-    <meta name="description"
-          content="A portfolio case study demonstrating a secure enterprise AWS Landing Zone using AWS Organizations, IAM Identity Center, Control Tower, SCPs, centralized logging, networking and security services.">
+    <meta name="description" content="AWS multi-account landing zone reference architecture by Tanweer Ahmed covering AWS Organizations, security guardrails, centralized logging and identity governance.">
 
-    <link rel="stylesheet" href="/style.css?v=6">
+    <link rel="canonical" href="https://tanweerahmed.in/projects/aws-landing-zone/">
+    <link rel="icon" href="/images/favicon.jpg">
+    <link rel="stylesheet" href="/style.css?v=20">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
 </head>
-
 
 <body>
 
 <div id="stars"></div>
 <div id="cursor-glow"></div>
 
-
-<!-- =========================
-NAVIGATION
-========================= -->
-
 <nav>
 
-    <div class="logo">Tanweer Ahmed</div>
+    <a class="logo" href="/">Tanweer <span>Ahmed</span></a>
 
     <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/#about">About</a></li>
-        <li><a href="/#skills">Skills</a></li>
-        <li><a href="/#projects">Projects</a></li>
-        <li><a href="/#blogs">Blogs</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/#skills">Expertise</a></li>
+        <li><a href="/#projects">Work</a></li>
+        <li><a href="/#contact">Connect</a></li>
     </ul>
 
 </nav>
 
-
-<!-- =========================
-PROJECT HERO
-========================= -->
+<main>
 
 <section class="project-detail-hero">
 
-    <div class="project-detail-container">
+    <span class="project-label">Cloud Architecture Case Study</span>
 
-        <span class="project-label">
-            ☁ AWS • CLOUD ARCHITECTURE • SECURITY
-        </span>
+    <h1>Designing a Secure AWS Landing Zone</h1>
 
-        <h1>
-            Enterprise AWS
-            <span>Secure Landing Zone</span>
-        </h1>
+    <p class="project-detail-lead">
+        Building an enterprise cloud foundation with account
+        isolation, centralized governance, identity controls
+        and scalable security architecture.
+    </p>
 
-        <p class="project-detail-lead">
-            A secure and scalable multi-account AWS foundation designed
-            around centralized governance, identity, networking, logging
-            and cloud-security controls.
-        </p>
+    <div class="project-tags">
+        <span>AWS Organizations</span>
+        <span>Control Tower</span>
+        <span>IAM</span>
+        <span>CloudTrail</span>
+        <span>Governance</span>
+    </div>
 
-        <div class="project-tags">
-
-            <span>AWS</span>
-            <span>Organizations</span>
-            <span>Control Tower</span>
-            <span>IAM</span>
-            <span>SCP</span>
-            <span>VPC</span>
-            <span>CloudTrail</span>
-            <span>Security Hub</span>
-            <span>GuardDuty</span>
-            <span>AWS Config</span>
-
-        </div>
-
+    <div class="project-actions">
+        <a class="secondary" href="/#projects">← Back to Work</a>
     </div>
 
 </section>
 
+<div class="project-detail-container">
 
-<!-- =========================
-PORTFOLIO DISCLAIMER
-========================= -->
+    <p class="portfolio-disclaimer">
+        This is an illustrative AWS reference architecture.
+        Account structures, policies and security controls
+        must be adapted to organizational requirements.
+    </p>
 
-<section class="project-detail-section">
+    <section class="project-detail-section">
 
-    <div class="project-detail-container">
+        <p class="section-kicker">01 · Architecture Challenge</p>
 
-        <div class="portfolio-disclaimer">
-
-            <strong>
-                Independent & Sanitized Portfolio Case Study
-            </strong>
-
-            <p>
-                This reference architecture is independently created to
-                demonstrate AWS cloud architecture and security concepts.
-                It contains no client architecture, employer information,
-                proprietary code, account details or confidential data.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-BUSINESS PROBLEM
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <span class="section-kicker">01 • THE PROBLEM</span>
-
-        <h2>Scaling AWS Securely Across an Enterprise</h2>
+        <h2>Scaling cloud environments securely</h2>
 
         <p>
-            As organizations increase their use of AWS, operating everything
-            inside a small number of accounts can create challenges around
-            security boundaries, access control, governance, networking,
-            logging and cost ownership.
+            As organizations grow their AWS footprint, a single
+            account can introduce operational complexity and
+            insufficient isolation between teams and workloads.
+            A landing zone establishes a governed foundation
+            for scalable cloud adoption.
         </p>
 
-        <p>
-            A well-designed landing zone establishes the cloud foundation
-            before application teams begin deploying workloads at scale.
-        </p>
+    </section>
 
+    <section class="project-detail-section">
 
-        <div class="project-question-grid">
+        <p class="section-kicker">02 · Reference Architecture</p>
 
-            <div class="project-question-card">
-                🏢 How should AWS accounts be organized?
-            </div>
-
-            <div class="project-question-card">
-                🔑 How should workforce access be centrally managed?
-            </div>
-
-            <div class="project-question-card">
-                🛡 How can organization-wide guardrails be enforced?
-            </div>
-
-            <div class="project-question-card">
-                🌐 How should network connectivity be designed?
-            </div>
-
-            <div class="project-question-card">
-                📜 Where should security logs be centralized?
-            </div>
-
-            <div class="project-question-card">
-                🔍 How can security findings be centrally monitored?
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-LANDING ZONE
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <span class="section-kicker">02 • THE FOUNDATION</span>
-
-        <h2>What is an AWS Landing Zone?</h2>
-
-        <p>
-            An AWS Landing Zone provides a structured foundation for
-            operating multiple AWS accounts with consistent security,
-            governance and operational controls.
-        </p>
-
-        <p>
-            Instead of allowing teams to create isolated cloud environments
-            independently, the landing zone establishes common standards for
-            account organization, identity, security, networking and logging.
-        </p>
-
-
-        <div class="wiz-capability-grid">
-
-            <div class="wiz-capability-card">
-                <h3>🏢 Governance</h3>
-                <p>AWS Organizations, organizational units and account structure.</p>
-            </div>
-
-            <div class="wiz-capability-card">
-                <h3>🔑 Identity</h3>
-                <p>Centralized workforce access and permission management.</p>
-            </div>
-
-            <div class="wiz-capability-card">
-                <h3>🌐 Networking</h3>
-                <p>Controlled connectivity between workloads and shared services.</p>
-            </div>
-
-            <div class="wiz-capability-card">
-                <h3>🛡 Security</h3>
-                <p>Centralized visibility, logging, detection and governance.</p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-ARCHITECTURE
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <span class="section-kicker">03 • ARCHITECTURE</span>
-
-        <h2>Conceptual Multi-Account Architecture</h2>
-
-        <p>
-            The following architecture represents a fictional enterprise
-            AWS environment designed with separation between platform,
-            security and application workloads.
-        </p>
-
+        <h2>Conceptual multi-account design</h2>
 
         <div class="architecture-preview">
 
-<pre>
-                       AWS ORGANIZATION
-                              │
-                     Management Account
-                              │
-          ┌───────────────────┼───────────────────┐
-          │                   │                   │
-          ▼                   ▼                   ▼
-      Security OU        Infrastructure OU    Workloads OU
-          │                   │                   │
-     ┌────┴────┐          ┌───┴────┐         ┌────┴────┐
-     │         │          │        │         │         │
- Log Archive  Security   Network  Shared     Prod      Non-Prod
-  Account     Account    Account  Services  Accounts   Accounts
-     │           │          │        │         │         │
-     │           │          │        │         │         │
- CloudTrail   GuardDuty   Transit   DNS      VPCs      VPCs
- Config       Security    Gateway   Shared   Apps      Dev/Test
- Logs         Hub                   Services
-     │           │
-     └──────┬────┘
-            ▼
-   Central Security Visibility
+            <div class="glass-card">
+                <h3>AWS Organizations</h3>
+                <p>Management Account</p>
+            </div>
 
-       Organization-wide Guardrails
-       ─────────────────────────────
-          SCPs • Config • IAM
-</pre>
+            <p class="migration-arrow">↓</p>
+
+            <div class="architecture-mini">
+                <div>Security OU</div>
+                <div>Infrastructure OU</div>
+                <div>Workloads OU</div>
+            </div>
+
+            <div class="project-question-grid">
+
+                <article class="project-question-card">
+                    <h3>Security Accounts</h3>
+                    <p>Security Tooling · Log Archive</p>
+                </article>
+
+                <article class="project-question-card">
+                    <h3>Infrastructure Accounts</h3>
+                    <p>Networking · Shared Services</p>
+                </article>
+
+                <article class="project-question-card">
+                    <h3>Production Accounts</h3>
+                    <p>Production Applications</p>
+                </article>
+
+                <article class="project-question-card">
+                    <h3>Non-Production Accounts</h3>
+                    <p>Development · Testing</p>
+                </article>
+
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
-</section>
+    <section class="project-detail-section">
 
+        <p class="section-kicker">03 · Foundation</p>
 
-<!-- =========================
-ACCOUNT STRATEGY
-========================= -->
+        <h2>Core architectural capabilities</h2>
 
-<section class="project-detail-section">
+        <div class="expertise-grid">
 
-    <div class="project-detail-container">
+            <article class="expert-card">
+                <h3>Account Governance</h3>
+                <p>
+                    Organize accounts using AWS Organizations
+                    and apply appropriate organization-level
+                    governance controls.
+                </p>
+            </article>
 
-        <span class="section-kicker">04 • ACCOUNT STRATEGY</span>
+            <article class="expert-card">
+                <h3>Identity Federation</h3>
+                <p>
+                    Establish centralized workforce access
+                    using IAM Identity Center and least
+                    privilege permission assignments.
+                </p>
+            </article>
 
-        <h2>Separation of Responsibilities</h2>
+            <article class="expert-card">
+                <h3>Network Architecture</h3>
+                <p>
+                    Design segmented VPCs and approved
+                    connectivity based on workload requirements.
+                </p>
+            </article>
+
+            <article class="expert-card">
+                <h3>Centralized Logging</h3>
+                <p>
+                    Aggregate organization activity logs
+                    into controlled log archive resources.
+                </p>
+            </article>
+
+            <article class="expert-card">
+                <h3>Security Visibility</h3>
+                <p>
+                    Establish centralized security monitoring
+                    using appropriate AWS security services.
+                </p>
+            </article>
+
+            <article class="expert-card">
+                <h3>Infrastructure Automation</h3>
+                <p>
+                    Standardize reusable cloud infrastructure
+                    through approved provisioning workflows.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="project-detail-section">
+
+        <p class="section-kicker">04 · Security Guardrails</p>
+
+        <h2>Preventive and detective governance</h2>
 
         <div class="project-question-grid">
 
-            <div class="project-question-card">
-                <strong>Management Account</strong><br>
-                AWS Organizations and organization-level administration.
-            </div>
+            <article class="project-question-card">
 
-            <div class="project-question-card">
-                <strong>Security Account</strong><br>
-                Centralized security administration and findings.
-            </div>
+                <h3>Preventive controls</h3>
 
-            <div class="project-question-card">
-                <strong>Log Archive Account</strong><br>
-                Protected centralized security and audit logs.
-            </div>
+                <ul>
+                    <li>Organization-level permission boundaries using SCPs where appropriate.</li>
+                    <li>Restrictions on unapproved operations.</li>
+                    <li>Controlled privileged access.</li>
+                    <li>Approved account provisioning.</li>
+                </ul>
 
-            <div class="project-question-card">
-                <strong>Network Account</strong><br>
-                Shared networking and connectivity services.
-            </div>
+            </article>
 
-            <div class="project-question-card">
-                <strong>Production Accounts</strong><br>
-                Isolated business-critical production workloads.
-            </div>
+            <article class="project-question-card">
 
-            <div class="project-question-card">
-                <strong>Non-Production Accounts</strong><br>
-                Development and testing environments.
-            </div>
+                <h3>Detective controls</h3>
+
+                <ul>
+                    <li>AWS Config assessments.</li>
+                    <li>CloudTrail activity monitoring.</li>
+                    <li>Security findings aggregation.</li>
+                    <li>Configuration drift detection.</li>
+                </ul>
+
+            </article>
 
         </div>
 
-    </div>
-
-</section>
-
-
-<!-- =========================
-GOVERNANCE
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <span class="section-kicker">05 • GOVERNANCE</span>
-
-        <h2>Organization-Wide Security Guardrails</h2>
-
-        <p>
-            Service Control Policies can establish permission boundaries
-            across organizational units and AWS accounts while individual
-            IAM policies continue to control permissions inside each account.
+        <p class="portfolio-disclaimer">
+            Service Control Policies constrain maximum available
+            permissions for applicable principals in member
+            accounts. They do not independently grant permissions.
         </p>
 
+    </section>
 
-        <div class="attack-path-flow">
+    <section class="project-detail-section">
 
-            <div class="attack-node">
-                🏢
-                <strong>AWS Organization</strong>
-                <small>Central governance</small>
+        <p class="section-kicker">05 · Security Operations</p>
+
+        <h2>Centralized security visibility</h2>
+
+        <div class="architecture-preview">
+
+            <div class="architecture-mini">
+                <div>CloudTrail</div>
+                <div>AWS Config</div>
+                <div>GuardDuty</div>
             </div>
 
-            <div class="attack-arrow">↓</div>
+            <p class="migration-arrow">↓</p>
 
-            <div class="attack-node">
-                📁
-                <strong>Organizational Units</strong>
-                <small>Group accounts by purpose</small>
+            <div class="glass-card">
+                <h3>Central Logging & Security Services</h3>
             </div>
 
-            <div class="attack-arrow">↓</div>
+            <p class="migration-arrow">↓</p>
 
-            <div class="attack-node">
-                🛡
-                <strong>Service Control Policies</strong>
-                <small>Organization-level permission guardrails</small>
-            </div>
-
-            <div class="attack-arrow">↓</div>
-
-            <div class="attack-node">
-                🔑
-                <strong>IAM Permissions</strong>
-                <small>Account and workload access</small>
+            <div class="architecture-mini">
+                <div>Security Review</div>
+                <div>Alert Triage</div>
+                <div>Remediation</div>
             </div>
 
         </div>
 
+    </section>
+
+    <section class="project-detail-section">
+
+        <p class="section-kicker">06 · Implementation Approach</p>
+
+        <h2>From planning to cloud operations</h2>
+
+        <div class="glass-card">
+
+            <ol class="project-process">
+                <li>Identify business, security and compliance requirements.</li>
+                <li>Define account and organizational unit structure.</li>
+                <li>Establish centralized identity and access.</li>
+                <li>Implement account provisioning and guardrails.</li>
+                <li>Configure central logging and security monitoring.</li>
+                <li>Validate network segmentation and connectivity.</li>
+                <li>Onboard workloads through approved processes.</li>
+                <li>Continuously assess and improve cloud governance.</li>
+            </ol>
+
+        </div>
 
         <div class="project-insight">
-
-            <strong>Example Guardrails</strong>
-
+            <h3>Design principle</h3>
             <p>
-                Restrict unauthorized AWS Regions, prevent disabling
-                security services, protect centralized logging resources
-                and limit sensitive administrative operations.
+                Build security into the cloud foundation rather
+                than treating it as a separate activity after
+                applications have already been deployed.
             </p>
-
         </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-SECURITY SERVICES
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <span class="section-kicker">06 • SECURITY OPERATIONS</span>
-
-        <h2>Centralized Security Visibility</h2>
-
-        <div class="project-process">
-
-            <span>CloudTrail</span>
-            <b>→</b>
-
-            <span>AWS Config</span>
-            <b>→</b>
-
-            <span>GuardDuty</span>
-            <b>→</b>
-
-            <span>Security Hub</span>
-            <b>→</b>
-
-            <span>Investigation</span>
-            <b>→</b>
-
-            <span>Remediation</span>
-
-        </div>
-
-
-        <div class="project-insight">
-
-            <strong>Security Architecture Principle</strong>
-
-            <p>
-                Security telemetry should be centrally visible while
-                sensitive audit data is stored separately from application
-                workloads. This helps reduce the risk of workload
-                administrators modifying or deleting critical security logs.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-SKILLS
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <span class="section-kicker">07 • SKILLS DEMONSTRATED</span>
-
-        <h2>Cloud Architecture & Security Capabilities</h2>
-
-        <div class="project-question-grid">
-
-            <div class="project-question-card">
-                AWS Multi-Account Architecture
-            </div>
-
-            <div class="project-question-card">
-                AWS Organizations
-            </div>
-
-            <div class="project-question-card">
-                AWS Control Tower
-            </div>
-
-            <div class="project-question-card">
-                Service Control Policies
-            </div>
-
-            <div class="project-question-card">
-                IAM & Identity Architecture
-            </div>
-
-            <div class="project-question-card">
-                Network Architecture
-            </div>
-
-            <div class="project-question-card">
-                Centralized Logging
-            </div>
-
-            <div class="project-question-card">
-                Cloud Security Governance
-            </div>
-
-            <div class="project-question-card">
-                AWS Security Hub
-            </div>
-
-            <div class="project-question-card">
-                Amazon GuardDuty
-            </div>
-
-            <div class="project-question-card">
-                AWS Config
-            </div>
-
-            <div class="project-question-card">
-                CloudTrail
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-NEXT
-========================= -->
-
-<section class="project-detail-section">
-
-    <div class="project-detail-container">
-
-        <div class="project-insight">
-
-            <strong>Next: Infrastructure as Code</strong>
-
-            <p>
-                This architecture can be extended with Terraform-based
-                account provisioning, security controls, networking,
-                centralized logging and automated cloud governance.
-            </p>
-
-        </div>
-
 
         <div class="project-actions">
-
-            <a href="/#projects"
-               class="primary project-btn">
-                ← Back to Projects
-            </a>
-
-            <a href="https://github.com/shaiktanweer5"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="secondary project-btn">
-                GitHub ↗
-            </a>
-
+            <a class="primary" href="/#contact">Let's Connect →</a>
+            <a class="secondary" href="/#projects">More Case Studies</a>
         </div>
 
-    </div>
+    </section>
 
-</section>
+</div>
 
+</main>
 
-<footer>
-    © 2026 Tanweer Ahmed • Cloud Architecture & Security
-</footer>
+<footer>© 2026 Tanweer Ahmed · Cloud Architecture Portfolio</footer>
 
-
-<script src="/script.js"></script>
+<script src="/script.js?v=20"></script>
 
 </body>
-
 </html>

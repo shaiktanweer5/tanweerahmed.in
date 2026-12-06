@@ -198,6 +198,31 @@
     }
     </script>
 
+<style id="logo-display-fix">
+    .credential-art img,
+    .institution-logo img {
+        box-sizing: border-box;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .credential-art:has(img:not([hidden])) > span,
+    .institution-logo:has(img:not([hidden])) > span {
+        visibility: hidden;
+    }
+
+    .institution-logo:has(img[src$="gitam.png"]:not([hidden])) {
+        background: #003f43;
+    }
+
+    .institution-logo img {
+        padding: 12px;
+    }
+
+    .credential-art img {
+        padding: 10px;
+    }
+</style>
 </head>
 
 <body>
@@ -1218,7 +1243,7 @@
 
             <div class="credential-art">
                 <span>Microsoft</span>
-                <img src="/images/certifications/microsoft-sc100.png"
+                <img src="/images/certifications/microsoft-expert.svg"
                      alt="Microsoft Cybersecurity Architect Expert badge"
                      loading="lazy"
                      onerror="this.hidden=true;this.style.display='none'">
@@ -1240,7 +1265,7 @@
 
             <div class="credential-art">
                 <span>Microsoft</span>
-                <img src="/images/certifications/microsoft-sc200.png"
+                <img src="/images/certifications/microsoft-associate.svg"
                      alt="Microsoft Security Operations Analyst Associate badge"
                      loading="lazy"
                      onerror="this.hidden=true;this.style.display='none'">
@@ -1262,7 +1287,7 @@
 
             <div class="credential-art">
                 <span>Microsoft</span>
-                <img src="/images/certifications/microsoft-az500.png"
+                <img src="/images/certifications/microsoft-associate.svg"
                      alt="Microsoft Azure Security Engineer Associate badge"
                      loading="lazy"
                      onerror="this.hidden=true;this.style.display='none'">
@@ -1284,7 +1309,7 @@
 
             <div class="credential-art">
                 <span>Microsoft</span>
-                <img src="/images/certifications/microsoft-dp203.png"
+                <img src="/images/certifications/microsoft-associate.svg"
                      alt="Microsoft Azure Data Engineer Associate badge"
                      loading="lazy"
                      onerror="this.hidden=true;this.style.display='none'">

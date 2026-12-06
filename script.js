@@ -1,209 +1,437 @@
-// ===== Reveal Animation =====
 
-const observer = new IntersectionObserver(entries=>{
+"use strict";
 
-entries.forEach(entry=>{
+/* =====================================================
+   TANWEER AHMED — PROFESSIONAL PORTFOLIO V2.0
+   Shared JavaScript for homepage and project pages
+===================================================== */
 
-if(entry.isIntersecting){
+document.addEventListener("DOMContentLoaded", () => {
 
-entry.target.style.opacity=1;
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-entry.target.style.transform="translateY(0px)";
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
 
-}
 
-});
+    /* =================================================
+       01. SMOOTH REVEAL ANIMATIONS
+    ================================================= */
 
-});
+    function initReveal() {
 
-document.querySelectorAll("section").forEach(section=>{
+        if (
+            reducedMotion ||
+            !("IntersectionObserver" in window)
+        ) {
+            return;
+        }
 
-section.style.opacity=0;
+        const elements = document.querySelectorAll(
+            "section:not(.hero), .timeline-item, .cert-card"
+        );
 
-section.style.transform="translateY(60px)";
+        const observer = new IntersectionObserver(
+            (entries, observer) => {
 
-section.style.transition="1s";
+                entries.forEach(entry => {
 
-observer.observe(section);
+                    if (!entry.isIntersecting) return;
 
-});
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
 
-// ===== Typing Animation =====
+                    observer.unobserve(entry.target);
 
-const roles=[
+                });
 
-"Cloud Architect",
+            },
+            {
+                threshold: 0.05
+            }
+        );
 
-"Multi-Cloud Engineer",
+        elements.forEach(element => {
 
-"Cloud Consultant",
+            if (
+                element.getBoundingClientRect().top <
+                window.innerHeight
+            ) {
+                return;
+            }
 
-"Cloud Security",
+            element.style.opacity = "0";
+            element.style.transform = "translateY(18px)";
+            element.style.transition =
+                "opacity 650ms ease, transform 650ms ease";
 
-"AWS | Azure | GCP",
+            observer.observe(element);
 
-"Founder • Nanobricks"
+        });
 
-];
-
-let role=0;
-
-let char=0;
-
-let deleting=false;
-
-const typing=document.getElementById("typing");
-
-function type(){
-
-let text=roles[role];
-
-typing.textContent=text.substring(0,char);
-
-if(!deleting){
-
-char++;
-
-if(char>text.length){
-
-deleting=true;
-
-setTimeout(type,1200);
-
-return;
-
-}
-
-}else{
-
-char--;
-
-if(char===0){
-
-deleting=false;
-
-role=(role+1)%roles.length;
-
-}
-
-}
-
-setTimeout(type,deleting?40:90);
-
-}
-
-type();
-
-// ===== Stars =====
-
-const stars=document.getElementById("stars");
-
-for(let i=0;i<220;i++){
-
-const s=document.createElement("div");
-
-s.className="star";
-
-s.style.left=Math.random()*100+"%";
-
-s.style.top=Math.random()*100+"%";
-
-s.style.animationDelay=Math.random()*5+"s";
-
-stars.appendChild(s);
-
-}
-
-// ===== Mouse Glow =====
-
-const glow=document.getElementById("cursor-glow");
-
-document.addEventListener("mousemove",e=>{
-
-glow.style.left=e.clientX+"px";
-
-glow.style.top=e.clientY+"px";
-
-});
-
-// Experience Counter
-
-const counter = document.getElementById("expCounter");
-
-const end = parseInt(counter.textContent);
-
-let current = 0;
-
-const interval = setInterval(() => {
-
-    current++;
-
-    counter.textContent = current + "+";
-
-    if (current >= end) {
-        clearInterval(interval);
     }
 
-}, 180);
-// Timeline Reveal
 
-const timelineItems=document.querySelectorAll(".timeline-item");
+    /* =================================================
+       02. PROFESSIONAL ROLE ANIMATION
+    ================================================= */
 
-const timelineObserver=new IntersectionObserver((entries)=>{
+    function initTyping() {
 
-entries.forEach(entry=>{
+        const typing = document.getElementById("typing");
 
-if(entry.isIntersecting){
+        if (!typing) return;
 
-entry.target.style.opacity=1;
+        const roles = [
+            "Cloud Security Architect",
+            "Multi-Cloud Security",
+            "Enterprise Cloud Architecture",
+            "CNAPP & Cloud Governance",
+            "Terraform & Automation",
+            "AWS · Azure · Google Cloud"
+        ];
 
-entry.target.style.transform="translateY(0px)";
+        typing.textContent = roles[0];
 
-}
+        if (reducedMotion) return;
 
-});
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let deleting = true;
 
-},{threshold:.2});
+        function type() {
 
-timelineItems.forEach(item=>{
+            const role = roles[roleIndex];
 
-item.style.opacity=0;
+            if (deleting) {
 
-item.style.transform="translateY(60px)";
+                charIndex--;
 
-item.style.transition="1s";
+            } else {
 
-timelineObserver.observe(item);
+                charIndex++;
 
-});
-// Certification Reveal
+            }
 
-const certs=document.querySelectorAll(".cert-card");
+            typing.textContent = role.substring(
+                0,
+                charIndex
+            );
 
-const certObserver=new IntersectionObserver(entries=>{
+            if (!deleting && charIndex >= role.length) {
 
-entries.forEach(entry=>{
+                deleting = true;
 
-if(entry.isIntersecting){
+                setTimeout(type, 2400);
 
-entry.target.style.opacity=1;
+                return;
 
-entry.target.style.transform="translateY(0px)";
+            }
 
-}
+            if (deleting && charIndex <= 0) {
 
-});
+                deleting = false;
 
-});
+                roleIndex = (roleIndex + 1) % roles.length;
 
-certs.forEach(card=>{
+                setTimeout(type, 450);
 
-card.style.opacity=0;
+                return;
 
-card.style.transform="translateY(60px)";
+            }
 
-card.style.transition=".8s";
+            setTimeout(type, deleting ? 35 : 70);
 
-certObserver.observe(card);
+        }
+
+        setTimeout(type, 2400);
+
+    }
+
+
+    /* =================================================
+       03. SUBTLE STAR BACKGROUND
+    ================================================= */
+
+    function initStars() {
+
+        const stars = document.getElementById("stars");
+
+        if (!stars) return;
+
+        stars.setAttribute("aria-hidden", "true");
+
+        stars.replaceChildren();
+
+        const starCount = reducedMotion
+            ? 15
+            : window.innerWidth <= 768
+                ? 25
+                : 50;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < starCount; i++) {
+
+            const star = document.createElement("div");
+
+            const size = Math.random() * 1.2 + 0.6;
+
+            star.className = "star";
+
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+
+            star.style.background =
+                "rgba(190, 215, 240, 0.28)";
+
+            star.style.animationDelay =
+                `${Math.random() * 8}s`;
+
+            star.style.animationDuration =
+                `${6 + Math.random() * 8}s`;
+
+            if (reducedMotion) {
+
+                star.style.animation = "none";
+                star.style.opacity = "0.3";
+
+            }
+
+            fragment.appendChild(star);
+
+        }
+
+        stars.appendChild(fragment);
+
+    }
+
+
+    /* =================================================
+       04. SUBTLE CURSOR GLOW
+    ================================================= */
+
+    function initCursorGlow() {
+
+        const glow = document.getElementById("cursor-glow");
+
+        if (!glow) return;
+
+        glow.setAttribute("aria-hidden", "true");
+
+        if (reducedMotion || !finePointer) {
+
+            glow.style.display = "none";
+
+            return;
+
+        }
+
+        glow.style.opacity = "0";
+
+        glow.style.background =
+            "radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%)";
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let framePending = false;
+
+        document.addEventListener(
+            "pointermove",
+            event => {
+
+                mouseX = event.clientX;
+                mouseY = event.clientY;
+
+                if (framePending) return;
+
+                framePending = true;
+
+                requestAnimationFrame(() => {
+
+                    glow.style.left = `${mouseX}px`;
+                    glow.style.top = `${mouseY}px`;
+                    glow.style.opacity = "1";
+
+                    framePending = false;
+
+                });
+
+            },
+            { passive: true }
+        );
+
+        document.documentElement.addEventListener(
+            "pointerleave",
+            () => {
+
+                glow.style.opacity = "0";
+
+            }
+        );
+
+    }
+
+
+    /* =================================================
+       05. PROFESSIONAL EXPERIENCE COUNTER
+    ================================================= */
+
+    function initExperienceCounter() {
+
+        const counter = document.getElementById("expCounter");
+
+        if (!counter) return;
+
+        const originalText = counter.textContent.trim();
+
+        const target = parseInt(originalText, 10);
+
+        if (!Number.isFinite(target) || target <= 0) return;
+
+        if (
+            reducedMotion ||
+            !("IntersectionObserver" in window)
+        ) {
+            return;
+        }
+
+        const suffix = originalText.includes("+") ? "+" : "";
+
+        let started = false;
+
+        const observer = new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting || started) return;
+
+                    started = true;
+
+                    observer.disconnect();
+
+                    const duration = 850;
+                    const startTime = performance.now();
+
+                    function animate(currentTime) {
+
+                        const progress = Math.min(
+                            (currentTime - startTime) / duration,
+                            1
+                        );
+
+                        const eased =
+                            1 - Math.pow(1 - progress, 3);
+
+                        const value = Math.floor(target * eased);
+
+                        counter.textContent = `${value}${suffix}`;
+
+                        if (progress < 1) {
+
+                            requestAnimationFrame(animate);
+
+                        } else {
+
+                            counter.textContent = originalText;
+
+                        }
+
+                    }
+
+                    requestAnimationFrame(animate);
+
+                });
+
+            },
+            { threshold: 0.5 }
+        );
+
+        observer.observe(counter);
+
+    }
+
+
+    /* =================================================
+       06. DECORATIVE IMAGE FALLBACK
+    ================================================= */
+
+    function initDecorativeImages() {
+
+        const icons = document.querySelectorAll(
+            ".floating-icons img"
+        );
+
+        icons.forEach(icon => {
+
+            icon.setAttribute("alt", "");
+            icon.setAttribute("aria-hidden", "true");
+
+            function hideBrokenIcon() {
+
+                icon.style.display = "none";
+
+            }
+
+            icon.addEventListener(
+                "error",
+                hideBrokenIcon,
+                { once: true }
+            );
+
+            if (icon.complete && icon.naturalWidth === 0) {
+
+                hideBrokenIcon();
+
+            }
+
+        });
+
+    }
+
+
+    /* =================================================
+       07. REDUCED MOTION ACCESSIBILITY
+    ================================================= */
+
+    function initAccessibility() {
+
+        if (!reducedMotion) return;
+
+        const style = document.createElement("style");
+
+        style.textContent = `
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        `;
+
+        document.head.appendChild(style);
+
+    }
+
+
+    /* =================================================
+       08. INITIALIZE PORTFOLIO
+    ================================================= */
+
+    initAccessibility();
+    initDecorativeImages();
+    initReveal();
+    initTyping();
+    initStars();
+    initCursorGlow();
+    initExperienceCounter();
 
 });
